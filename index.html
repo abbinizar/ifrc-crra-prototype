@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>IFRC CRRA prototype</title>
+<meta name="claude:search" content="A clickable desktop prototype of an IFRC CRRA finance workspace. It has a projects table, budget plan, fund transfer and fund statement, an asset tracking register with photos, verification and disposal, plus a Requests menu with seven redesigned forms: transport, provision, forecast, working advance, ad-hoc reimbursement, supplier confirmation and tax letter. People fill in forms with live totals and letter previews, save drafts, submit, and track requests in one list. It looks like a fixed-width enterprise web app with a white sidebar, blue actions and card sections.">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<div class="app" id="app">
+<nav class="sb" aria-label="Main">
+ <div class="sb-head"><span class="sb-brand">IFRC CRRA</span><button class="sb-tog" data-a="sb" aria-label="Collapse navigation" id="sbtog"></button></div>
+ <div style="flex:1;overflow-y:auto;padding:8px 0">
+  <div class="nav-sec">CRRA</div>
+  <button class="nav" data-a="nav" data-r="projects" title="Projects"><span data-i="folder-kanban"></span><span class="nav-l">Projects</span></button>
+  <button class="nav" data-a="nav" data-r="budget-plans" title="Budget plan"><span data-i="list-tree"></span><span class="nav-l">Budget plan</span></button>
+  <button class="nav" data-a="nav" data-r="fund-transfers" title="Fund transfer request"><span data-i="arrow-left-right"></span><span class="nav-l">Fund transfer request</span></button>
+  <button class="nav" data-a="nav" data-r="exchange-rates" title="Exchange rate"><span data-i="scale"></span><span class="nav-l">Exchange rate</span></button>
+  <button class="nav" data-a="nav" data-r="exp" title="Detailed expenditure"><span data-i="receipt-text"></span><span class="nav-l">Detailed expenditure</span></button>
+  <button class="nav" data-a="nav" data-r="wp" title="Working paper"><span data-i="clipboard-check"></span><span class="nav-l">Working paper</span></button>
+  <button class="nav" data-a="nav" data-r="cert" title="Expenditure certification"><span data-i="badge-check"></span><span class="nav-l">Expenditure certification</span></button>
+  <button class="nav" data-a="nav" data-r="assets" title="Assets"><span data-i="package"></span><span class="nav-l">Assets</span></button>
+  <button class="nav" data-a="nav" data-r="rfp" title="Request for provision"><span data-i="hand-coins"></span><span class="nav-l">Request for provision</span></button>
+  <div class="nav-sec">Travel</div>
+  <button class="nav" data-a="nav" data-r="pd" title="Perdiem"><span data-i="plane"></span><span class="nav-l">Perdiem</span></button>
+  <button class="nav" data-a="nav" data-r="te" title="Travel expense"><span data-i="luggage"></span><span class="nav-l">Travel expense</span></button>
+  <div class="nav-sec">Database management</div>
+  <button class="nav" data-a="nav" data-r="dmr" title="Requests"><span data-i="database"></span><span class="nav-l">Requests</span><span class="nav-n" id="dmrcount" title="Waiting for approval"></span></button>
+  <div class="nav-sec">Mail</div>
+  <button class="nav" data-a="nav" data-r="mail-in" title="Incoming and outgoing mail"><span data-i="mail"></span><span class="nav-l">Incoming / outgoing</span><span class="nav-n" id="mailcount" title="Incoming mail waiting to forward"></span></button>
+  <div class="nav-sec">Request form</div>
+  <button class="nav" data-a="nav" data-r="requests" title="All requests"><span data-i="inbox"></span><span class="nav-l">All requests</span><span class="nav-n" id="rqcount"></span></button>
+  <button class="nav" data-a="nav" data-r="transport-request" title="Transport"><span data-i="truck"></span><span class="nav-l">Transport</span></button>
+  <button class="nav" data-a="nav" data-r="provision-request" title="Provision"><span data-i="receipt-text"></span><span class="nav-l">Provision</span></button>
+  <button class="nav" data-a="nav" data-r="forecast" title="Forecast"><span data-i="calendar-clock"></span><span class="nav-l">Forecast</span></button>
+  <button class="nav" data-a="nav" data-r="working-advance" title="Working advance"><span data-i="hand-coins"></span><span class="nav-l">Working advance</span></button>
+  <button class="nav" data-a="nav" data-r="adhoc-reimbursement" title="Ad-hoc reimbursement"><span data-i="wallet"></span><span class="nav-l">Ad-hoc reimbursement</span></button>
+  <button class="nav" data-a="nav" data-r="sc" title="Supplier confirmation"><span data-i="mail"></span><span class="nav-l">Supplier confirmation</span></button>
+  <button class="nav" data-a="nav" data-r="tax-letter" title="Tax letter (Surat Pajak)"><span data-i="file-signature"></span><span class="nav-l">Tax letter</span></button>
+ </div>
+ <div class="sb-foot">Prototype · sample data</div>
+</nav>
+<div class="main">
+ <header class="top"><span class="datebadge" id="now"></span><div class="spacer"></div><span class="who">Hello, <b>Adi Hermawan</b></span><span class="avatar" aria-hidden="true">AH</span></header>
+ <nav class="crumb" aria-label="Breadcrumb" id="crumb"></nav>
+ <main class="content" id="content"></main>
+</div>
+</div>
+
+
+
+
+<div id="modals"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="js/script.js"></script>
+</body></html>
